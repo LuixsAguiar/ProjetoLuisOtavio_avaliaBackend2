@@ -11,38 +11,40 @@ import com.ProjetoLoginLuisOtavio.repository.ProdutosRepository;
 
 @Service
 public class ProdutosService {
-	private final ProdutosRepository produtosRepository;
+	final private ProdutosRepository produtosRepository;
 
 	public ProdutosService(ProdutosRepository produtosRepository) {
 		this.produtosRepository = produtosRepository;
 	}
 	
-	public List<Produtos> findAllProdutos() {
+	public List<Produtos> buscarTodosProdutos(){
 		return produtosRepository.findAll();
 	}
 	
-	public Produtos findProdutosById(Long id) {
-		Optional<Produtos> existProdutos = produtosRepository.findById(id);
-		return existProdutos.orElse(null);
+	public Produtos buscarProdutosPorId(Long id){
+		  Optional <Produtos> produtos = produtosRepository.findById(id);
+	        return produtos.orElse(null);
 	}
 	
-	public Produtos saveProdutos(Produtos produtos) {
-		return produtosRepository.save(produtos);
+	public Produtos salvarProdutos(Produtos atProdutos) {
+		return produtosRepository.save(atProdutos);
 	}
 	
-	public Produtos updateProdutos(Produtos produtos, Long id) {
-		Optional<Produtos> existProdutos = produtosRepository.findById(id);
-		if (existProdutos.isPresent()) {
-			Produtos updProdutos = existProdutos.get();
-			BeanUtils.copyProperties(produtos, updProdutos, "id");
-			return produtosRepository.save(updProdutos);
+	public Produtos atualizarProdutos(Long id, Produtos atProdutos) {
+		Optional <Produtos> exeProdutos = produtosRepository.findById(id);
+		if(exeProdutos.isPresent()) {
+			Produtos produtos =exeProdutos.get();
+			BeanUtils.copyProperties(atProdutos, produtos, "id");
+			return produtosRepository.save(produtos);
 		}
-		return null;
+		
+			return null;
+		
 	}
 	
-	public boolean deleteProdutos(Long id) {
-		Optional<Produtos> existProdutos = produtosRepository.findById(id);
-		if (existProdutos.isPresent()) {
+	public Boolean apagarProdutos(Long id) {
+		Optional<Produtos> exeProdutos = produtosRepository.findById(id);
+		if(exeProdutos.isPresent()) {
 			produtosRepository.deleteById(id);
 			return true;
 		}

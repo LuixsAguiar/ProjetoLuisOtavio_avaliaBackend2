@@ -11,38 +11,40 @@ import com.ProjetoLoginLuisOtavio.repository.LoginRepository;
 
 @Service
 public class LoginService {
-	private final LoginRepository loginRepository;
+	final private LoginRepository loginRepository;
 
 	public LoginService(LoginRepository loginRepository) {
 		this.loginRepository = loginRepository;
 	}
 	
-	public List<Login> findAllLogins() {
+	public List<Login> buscarTodosLogin(){
 		return loginRepository.findAll();
 	}
 	
-	public Login findLoginById(Long id) {
-		Optional<Login> existLogin = loginRepository.findById(id);
-		return existLogin.orElse(null);
+	public Login buscarLoginPorId(Long id){
+		  Optional <Login> login = loginRepository.findById(id);
+	        return login.orElse(null);
 	}
 	
-	public Login saveLogin(Login login) {
-		return loginRepository.save(login);
+	public Login salvarLogin(Login atLogin) {
+		return loginRepository.save(atLogin);
 	}
 	
-	public Login updateLogin(Login login, Long id) {
-		Optional<Login> existLogin = loginRepository.findById(id);
-		if (existLogin.isPresent()) {
-			Login updLogin = existLogin.get();
-			BeanUtils.copyProperties(login, updLogin, "id");
-			return loginRepository.save(updLogin);
+	public Login atualizarLogin(Long id, Login atLogin) {
+		Optional <Login> exeLogin = loginRepository.findById(id);
+		if(exeLogin.isPresent()) {
+			Login login =exeLogin.get();
+			BeanUtils.copyProperties(atLogin, login, "id");
+			return loginRepository.save(login);
 		}
-		return null;
+		
+			return null;
+		
 	}
 	
-	public boolean deleteLogin(Long id) {
-		Optional<Login> existLogin = loginRepository.findById(id);
-		if (existLogin.isPresent()) {
+	public Boolean apagarLogin(Long id) {
+		Optional<Login> exeLogin = loginRepository.findById(id);
+		if(exeLogin.isPresent()) {
 			loginRepository.deleteById(id);
 			return true;
 		}
@@ -51,7 +53,8 @@ public class LoginService {
 	
 	public Login authenticate(String username, String password) {
 		Login user = loginRepository.findByUsername(username);
-		if (user != null && user.getPassword().equals(password)) {
+		
+		if(user != null && user.getPassword().equals(password)) {
 			return user;
 		}
 		return null;
